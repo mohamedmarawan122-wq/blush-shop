@@ -5,9 +5,9 @@
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif}
 nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;mix-blend-mode:normal;color:#fff}
 nav b{font:500 26px 'Playfair Display',serif;letter-spacing:.06em}nav span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:3px}
-.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}.hero .im{position:absolute;inset:-4%;background:url() center/cover;transition:transform .2s}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,10,30,.25),rgba(60,10,30,0) 40%,rgba(60,10,30,.7))}
-.hero h1{position:relative;z-index:2;font:italic 500 clamp(56px,11vw,180px)/.92 'Playfair Display',serif;color:#fff;padding:0 32px 8vh;max-width:100%;text-transform:none;letter-spacing:-.02em;}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}.hero .im{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#ffd1e3,#ff8fbe 60%,#e84a8a)}#hc{position:absolute;inset:0;width:100%;height:100%;z-index:1}.hero h1{z-index:2}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(90,10,50,0) 55%,rgba(90,10,50,.35));z-index:1;pointer-events:none}
+.hero h1{position:relative;z-index:2;font:italic 500 clamp(56px,11vw,180px)/.92 'Playfair Display',serif;color:#fff;padding:0 32px 8vh;max-width:100%;text-transform:none;letter-spacing:-.02em;mix-blend-mode:normal}
 .hero small{position:absolute;z-index:2;right:32px;bottom:8vh;color:#fff;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
 .mq{overflow:hidden;white-space:nowrap;background:var(--ac);color:#fff;padding:14px 0;font:700 12px Manrope;letter-spacing:.14em;text-transform:uppercase}.mq div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
 h2.t{font:500 clamp(34px,5vw,72px)/1 'Playfair Display',serif;padding:130px 32px 28px;text-transform:none;letter-spacing:-.02em}
@@ -36,7 +36,7 @@ footer{padding:50px 32px;font-size:10px;letter-spacing:.2em;text-transform:upper
 @media(max-width:800px){nav{padding:16px 18px}.hero h1{padding:0 18px 12vh}.hero small{display:none}h2.t{padding:60px 18px 20px}.grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:0 18px 60px}.pd .qa{display:none}.about{grid-template-columns:1fr}.about .im{min-height:50vh}#pv.on{grid-template-columns:1fr}#pv .d{padding:30px 18px 40px}#pv .im{min-height:62vh}}
 </style></head><body>
 <nav><b>BLUSH</b><span id="bg">Bag (0)</span></nav>
-<section class="hero"><div class="im" id="hi"></div><h1>Fashion for every day, in full colour.</h1><small>New season / pink edit</small></section>
+<section class="hero"><div class="im" id="hi"></div><canvas id="hc"></canvas><h1>Everyday, in pink.</h1><small>New season / pink edit</small></section>
 <div class="mq"><div>Blush &nbsp;/&nbsp; Free demo shipping &nbsp;/&nbsp; New season &nbsp;/&nbsp; Blush &nbsp;/&nbsp; Free demo shipping &nbsp;/&nbsp; New season &nbsp;/&nbsp; Blush &nbsp;/&nbsp; Free demo shipping &nbsp;/&nbsp; New season &nbsp;/&nbsp; Blush &nbsp;/&nbsp; Free demo shipping &nbsp;/&nbsp; New season &nbsp;/&nbsp;</div></div>
 <h2 class="t">The pink edit</h2><div class="grid" id="g"></div>
 <section class="about"><div class="im"></div><div class="tx"><h3>Made to be worn.</h3><p>BLUSH is a concept label for colour you can wear on a Tuesday. Soft fabrics, strong pinks, easy cuts. This is a demo store built to show a shop experience, not a real brand.</p></div></section>
@@ -44,9 +44,9 @@ footer{padding:50px 32px;font-size:10px;letter-spacing:.2em;text-transform:upper
 <div id="pv"><button class="x" id="px">&times;</button><div class="im" id="pi"></div><div class="d"><h2 id="pn"></h2><div class="pr" id="pp"></div><p id="pd"></p><div class="sz" id="sz"></div><button class="bt" id="pa">Add to bag</button><button class="bt g" id="pb">Keep browsing</button></div></div>
 <div id="sh"><button class="cl" id="cl">&times;</button><div class="w" id="w"></div></div><div id="toast"></div>
 <script>
-const PRODS=[{"i": "19393277", "n": "Feather mini", "p": 1450, "d": "A pink mini with a soft feather trim. Concept product, details are illustrative."}, {"i": "32408040", "n": "Ruffle skirt", "p": 980, "d": "A hot pink tiered skirt. Concept product, details are illustrative."}, {"i": "15071315", "n": "Crop and cargo", "p": 1150, "d": "A light crop top with a relaxed pink skirt. Concept product, details are illustrative."}, {"i": "30492651", "n": "Cloud coat", "p": 2100, "d": "An oversized blush coat with a soft drape. Concept product, details are illustrative."}];const demo=/[?&]demo/.test(location.search);if(demo)document.body.classList.add('demo');
+const PRODS=[{"i": "19393277", "n": "Feather bodice set", "p": 1450, "d": "A pink feather-trimmed bodice with an ivory skirt. Concept product, details are illustrative."}, {"i": "32408040", "n": "Ruffle skirt", "p": 980, "d": "A hot pink tiered skirt. Concept product, details are illustrative."}, {"i": "15071315", "n": "Crop and cargo", "p": 1150, "d": "A light crop top with a relaxed pink skirt. Concept product, details are illustrative."}, {"i": "30492651", "n": "Cloud coat", "p": 2100, "d": "An oversized blush coat with a soft puffed drape. Concept product, details are illustrative."}];const demo=/[?&]demo/.test(location.search);if(demo)document.body.classList.add('demo');
 const $=id=>document.getElementById(id);const U=(i,w)=>`https://images.pexels.com/photos/${i}/pexels-photo-${i}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
-$('hi').style.backgroundImage=`url(${U('19393277',1800)})`;addEventListener('scroll',()=>{$('hi').style.transform=`translateY(${scrollY*.25}px) scale(1.06)`});
+
 $('g').innerHTML=PRODS.map((p,k)=>`<div class="pd" data-k="${k}"><div class="ph" style="background-image:url(${U(p.i,700)})"></div><div class="qa">Quick view</div><div class="in"><b>${p.n}</b><span class="pr">${p.p} EGP</span></div></div>`).join('');
 let cur=0,size='M',bag=JSON.parse(localStorage.getItem('blush_bag')||'[]'),view='bag',info={n:'',p:'',a:''};
 const sav=()=>localStorage.setItem('blush_bag',JSON.stringify(bag)),cnt=()=>bag.reduce((a,b)=>a+b.q,0),upd=()=>$('bg').textContent='Bag ('+cnt()+')';upd();
@@ -63,4 +63,22 @@ function draw(){const w=$('w'),sub=bag.reduce((a,b)=>a+b.q*PRODS[b.k].p,0),sh=ba
  else{w.innerHTML=`<h2>Demo order placed</h2><div class="dm">This was a simulation. No order was created, nothing was charged, nothing will be delivered.</div><button class="go" id="go">Back to the shop</button>`;$('go').onclick=()=>{view='bag';$('sh').classList.remove('on')}}}
 $('bg').onclick=()=>{view='bag';draw();$('sh').classList.add('on')};$('cl').onclick=()=>$('sh').classList.remove('on');
 window.__t={open:k=>document.querySelectorAll('.pd')[k].click(),add:()=>$('pa').click(),bag:()=>$('bg').click(),go:()=>$('go').click()};
-</script></body></html>
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">import * as THREE from 'three';
+const cv=document.getElementById('hc'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(36,1,.1,100);
+function rs(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.position.set(0,.2,innerWidth<800?15:11);C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d');const eg=ex.createLinearGradient(0,0,0,256);eg.addColorStop(0,'#fff');eg.addColorStop(.5,'#ff9cc8');eg.addColorStop(1,'#7a1648');ex.fillStyle=eg;ex.fillRect(0,0,512,256);ex.fillStyle='#fff';ex.fillRect(70,30,50,180);ex.fillRect(320,30,110,60);ex.fillStyle='#5a0f35';ex.fillRect(200,0,18,256);
+const et=new THREE.CanvasTexture(ec);et.mapping=THREE.EquirectangularReflectionMapping;et.colorSpace=THREE.SRGBColorSpace;S.environment=et;
+S.add(new THREE.AmbientLight(0xffffff,.5));const dl=new THREE.DirectionalLight(0xffffff,2);dl.position.set(3,5,6);S.add(dl);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+
+const M=new THREE.MeshStandardMaterial({color:0xff4f9b,roughness:.22,metalness:.05,envMapIntensity:1.3});const M2=new THREE.MeshStandardMaterial({color:0xffb3d1,roughness:.25,envMapIntensity:1.2});
+const F=new THREE.Group();S.add(F);function B(m,x,y,z,sx,sy,sz){const o=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);F.add(o);return o}
+B(M2,0,3.3,0,.9,1.05,.9);B(M,0,4.5,0,1.15,.9,1.15);B(M,.5,4.95,.3,.7,.6,.7);B(M,-.5,4.95,-.2,.6,.55,.6);
+const rows=[[1.9,1.9,1.1],[0.4,2.2,1.25],[-1.2,2.3,1.3],[-2.7,2.1,1.2]];rows.forEach(r=>B(M,0,r[0]+.4,0,r[1]*.8,.78,r[2]));
+[-1,1].forEach(s=>{B(M,s*2.2,1.6,0,.8,.75,.8);B(M,s*2.7,.4,.2,.75,.7,.75);B(M,s*3,-.8,.4,.7,.65,.7);B(M2,s*3.1,-1.7,.5,.5,.5,.5)});
+[-1,1].forEach(s=>{B(M,s*.8,-3.9,0,.85,1.3,.85);B(M,s*.85,-5.2,.1,.8,.8,.95)});
+F.position.y=-.4;
+function f(t){requestAnimationFrame(f);F.rotation.y=Math.sin(t/1800)*.5+mx*.8;F.rotation.x=my*.25;F.position.y=-.4+Math.sin(t/900)*.15;R.render(S,C)}f(0);</script></body></html>
